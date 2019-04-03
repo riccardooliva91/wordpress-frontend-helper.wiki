@@ -30,3 +30,13 @@ In order to refer to them, you should call the same method without the `wp_` pre
  */
 $wpfh->enqueue_style([ 'bulma', '/path/to/bulma.css' ]);
 ```
+
+As you may guess, these are the first two parameters which `wp_enqueue_style` uses. Each method accepts 3 arguments:
+* `array $args`: the arguments that will be passed to the corresponding wp method;
+* `bool|Callable $condition`: _(optional)_ a `true/false` value of a closure that will be evaluated
+* `array $condition_args`: _(optional)_ array of arguments that will be passed to the closure, if required.
+
+Every time you call one of these methods, two filters will be applied. The name will be based on the type of the asset you are handling, the handle name and the action performed. One will be tied to the type of the asset (script/style), the other one will be specific for that asset and the action you performed on it.
+Taking into consideration the example above:
+* **Generic resource-action filter**: in the example above it would be `wpfh/on_style_enqueue`
+* **Specific asset-action filter**: in the example above it would be `wpfh/on_bulma/enqueue`
