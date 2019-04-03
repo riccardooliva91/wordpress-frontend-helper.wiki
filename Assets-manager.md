@@ -90,7 +90,7 @@ $wpfh->apply_condition( 'my_condition_two', [ false ] ); // false
 Here is an example of how it could be used paired with the rest of this class functionalities:
 
 ```
-**File 1.php**
+// File 1.php
 $callable = function( $arg1, $arg2 ) {
     return is_page_template( $arg1 ) || is_page_template( $arg2 )
 };
@@ -101,7 +101,8 @@ $wpfh->add_condition( 'is_the_right_template', $callable, [ 'templ-home', 'templ
 $wpfh->enqueue_script([ 'vue-component', '/path/to/vuecomponent.js' ], $wpfh->apply_condition( 'is_the_right_template' ) );
 $wpfh->enqueue_script([ 'jquery-component', '/path/to/jquerycomponent.js' ], $wpfh->apply_condition( 'is_the_right_template', [ 'templ-home', 'templ-not-blog' ] ) );
 
-**Meanwhile, somewhere else (or in the same file, you choose):**
+
+// Meanwhile, somewhere else (or in the same file, you choose):
 add_filter( 'wpfh/on_vue-component_enqueue', function() {
     $wpfh = apply_filters( 'wpfh/get_helper' , '' );
     $wpfh->enqueue_script([ 'vue', '/path/to/vue.js' ]);
