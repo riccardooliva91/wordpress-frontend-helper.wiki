@@ -113,3 +113,7 @@ add_filter( 'wpfh/on_jquery-component_enqueue', function() {
     $wpfh->enqueue_script([ 'jquery', '/path/to/jquery.js' ]);
 }, 9 ); // Priority 9 is here to ensure that Jquery is enqueued BEFORE its component
 ```
+
+## Practical implications
+This approach allows you to slim the files you use to enqueue your scripts and styles. Given a set of common conditions and a set of callbacks which will register the dependencies of your components when the enqueue/register occurs, the repetitions in your code and the inevitable logic you are forced to type with a more "canonical" approach should be fairly reduced. You can focus more on importing the funxionality itself rather than preparing the necessary dependencies first.
+Also, with this approach you can of course manage more complicated scenarios, such as dequeue/deregister conflicting scripts/styles and so on.
