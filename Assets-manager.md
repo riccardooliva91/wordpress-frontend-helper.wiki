@@ -41,3 +41,10 @@ Every time you call one of these methods, two filters will be applied. The name 
 Taking into consideration the example above:
 * **Generic resource-action filter**: in the example above it would be `wpfh/on_style_enqueue`
 * **Specific asset-action filter**: in the example above it would be `wpfh/on_bulma_enqueue`
+
+Here is a table which synthesizes all the possible combinations:
+|Wpfh method|WP method|Applied filters|
+|---|---|---|
+|   |   |   |
+|   |   |   |
+|   |   |   |
