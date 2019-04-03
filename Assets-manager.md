@@ -44,7 +44,7 @@ Taking into consideration the example above:
 
 Here is a table which synthesizes all the possible combinations:
 
-| Wpfh method         | WP method              | Applied actions                                              |
+| Wpfh method         | WP method              | Applied filters                                              |
 | ------------------- | ---------------------- | ------------------------------------------------------------ |
 | `enqueue_script`    | `wp_enqueue_script`    | `wpfh/on_script_enqueue`, `wpfh/on_SCRIPTNAME_enqueue`       |
 | `enqueue_style`     | `wp_enqueue_style`     | `wpfh/on_style_enqueue`, `wpfh/on_STYLENAME_enqueue`         |
