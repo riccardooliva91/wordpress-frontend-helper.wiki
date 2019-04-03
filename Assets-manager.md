@@ -45,6 +45,6 @@ Taking into consideration the example above:
 Here is a table which synthesizes all the possible combinations:
 
 | Wpfh method  | WP method | Applied actions |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+| ------------ | --------- | --------------- |
+| Wpfh method  | WP method | Applied actions |
+| Wpfh method  | WP method | Applied actions |
