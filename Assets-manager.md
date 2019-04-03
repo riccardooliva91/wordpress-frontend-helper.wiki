@@ -40,4 +40,4 @@ As you may guess, these are the first two parameters which `wp_enqueue_style` us
 Every time you call one of these methods, two filters will be applied. The name will be based on the type of the asset you are handling, the handle name and the action performed. One will be tied to the type of the asset (script/style), the other one will be specific for that asset and the action you performed on it.
 Taking into consideration the example above:
 * **Generic resource-action filter**: in the example above it would be `wpfh/on_style_enqueue`
-* **Specific asset-action filter**: in the example above it would be `wpfh/on_bulma/enqueue`
+* **Specific asset-action filter**: in the example above it would be `wpfh/on_bulma_enqueue`
