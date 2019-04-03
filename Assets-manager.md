@@ -54,3 +54,61 @@ Here is a table which synthesizes all the possible combinations:
 | `dequeue_style`     | `wp_dequeue_style`     | `wpfh/on_style_dequeue`, `wpfh/on_STYLENAME_dequeue`         |
 | `deregister_script` | `wp_deregister_script` | `wpfh/on_script_deregister`, `wpfh/on_SCRIPTNAME_deregister` |
 | `deregister_style`  | `wp_deregister_style`  | `wpfh/on_style_deregister`, `wpfh/on_STYLENAME_deregister`   |
+
+## Saving conditions
+If you find often repeating the same `if` condition, or instantiating the same variable across files/templates and you wish to go DRY, you can save a specific condition inside the `AssetsManager`.
+You can do so by using the `add_condition` method, which accepts the following arguments:
+* `string $name`: a unique identifier for the condition;
+* `bool|callable $condition`: __(optional)__ a boolean value or a closure that will be evaluated on request, default `false`;
+* `array $condition_args`: __(optional)__ an array with the arguments to be passed to the closure, if needed.
+
+You can later evaluate your condition by using the `apply_condition` method, which accepts the following parameters:
+* `string $name`: the name of a saved condition
+* `array $condition_args`: __(optional)__ an array of arguments that you may want to pass to the saved condition, if it is a Callable. If this parameter is not specified, the arguments used within the condition registration will be used.
+
+Here some examples of how you may register a condition:
+
+```
+$my_callable = function( $arg ) {
+    return $arg;
+};
+
+/**
+ * @var AssetsManager
+ * @return AssetsManager
+ */
+$wpfh->add_condition( 'my_condition_one', is_bool( true ) );
+$wpfh->apply_condition( 'my_condition_one' ); // true
+
+$wpfh->add_condition( 'my_condition_two', $my_callable, [ true ] );
+$wpfh->apply_condition( 'my_condition_two' ); // true
+
+$wpfh->add_condition( 'my_condition_two', $my_callable, [ true ] );
+$wpfh->apply_condition( 'my_condition_two', [ false ] ); // false
+```
+
+Here is an example of how it could be used paired with the rest of this class functionalities:
+
+```
+**File 1.php**
+$callable = function( $arg1, $arg2 ) {
+    return is_page_template( $arg1 ) || is_page_template( $arg2 )
+};
+/**
+ * @var AssetsManager
+ */
+$wpfh->add_condition( 'is_the_right_template', $callable, [ 'templ-home', 'templ-blog' ] );
+$wpfh->enqueue_script([ 'vue-component', '/path/to/vuecomponent.js' ], $wpfh->apply_condition( 'is_the_right_template' ) );
+$wpfh->enqueue_script([ 'jquery-component', '/path/to/jquerycomponent.js' ], $wpfh->apply_condition( 'is_the_right_template', [ 'templ-home', 'templ-not-blog' ] ) );
+
+**Meanwhile, somewhere else (or in the same file, you choose):**
+add_filter( 'wpfh/on_vue-component_enqueue', function() {
+    $wpfh = apply_filters( 'wpfh/get_helper' , '' );
+    $wpfh->enqueue_script([ 'vue', '/path/to/vue.js' ]);
+}, 9 ); // Priority 9 is here to ensure that Vue is enqueued BEFORE its component
+
+add_filter( 'wpfh/on_jquery-component_enqueue', function() {
+    $wpfh = apply_filters( 'wpfh/get_helper' , '' );
+    $wpfh->enqueue_script([ 'jquery', '/path/to/jquery.js' ]);
+}, 9 ); // Priority 9 is here to ensure that Jquery is enqueued BEFORE its component
+```
