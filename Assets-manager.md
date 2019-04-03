@@ -4,9 +4,13 @@ The `AssetsManager` class provides a wrapper around WordPress's built-in scripts
 You can obtain an instance of this object in two ways.
 * Directly, by the `wpfh/get_assets_manager` filter:
 
-```$assets_manager = apply_filters( 'wpfh/get_assets_manager' , '' );```
+```
+$assets_manager = apply_filters( 'wpfh/get_assets_manager' , '' );
+```
 
 * Via the `Wpfh` class itself (see homepage for more data about this class):
 
-```$wpfh = apply_filters( 'wpfh/get_helper' , '' );
-$assets_manager = $wpfh->get_manager();```
+```
+$wpfh = apply_filters( 'wpfh/get_helper' , '' );
+$assets_manager = $wpfh->get_manager();
+```
