@@ -1,1 +1,0 @@
-The `AssetManager` class provides a wrapper around WordPress's built-in scripts and styles management.
