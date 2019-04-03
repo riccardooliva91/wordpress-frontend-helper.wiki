@@ -14,3 +14,6 @@ $assets_manager = apply_filters( 'wpfh/get_assets_manager' , '' );
 $wpfh = apply_filters( 'wpfh/get_helper' , '' );
 $assets_manager = $wpfh->get_manager();
 ```
+
+***
+Test
