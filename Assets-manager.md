@@ -43,8 +43,8 @@ Taking into consideration the example above:
 * **Specific asset-action filter**: in the example above it would be `wpfh/on_bulma_enqueue`
 
 Here is a table which synthesizes all the possible combinations:
-|Wpfh method|WP method|Applied filters|
-|---|---|---|
-|   |   |   |
-|   |   |   |
-|   |   |   |
+
+| Wpfh method  | WP method | Applied actions |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
