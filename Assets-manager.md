@@ -44,7 +44,13 @@ Taking into consideration the example above:
 
 Here is a table which synthesizes all the possible combinations:
 
-| Wpfh method  | WP method | Applied actions |
-| ------------ | --------- | --------------- |
-| Wpfh method  | WP method | Applied actions |
-| Wpfh method  | WP method | Applied actions |
+| Wpfh method         | WP method              | Applied actions                                              |
+| ------------------- | ---------------------- | ------------------------------------------------------------ |
+| `enqueue_script`    | `wp_enqueue_script`    | `wpfh/on_script_enqueue`, `wpfh/on_SCRIPTNAME_enqueue`       |
+| `enqueue_style`     | `wp_enqueue_style`     | `wpfh/on_style_enqueue`, `wpfh/on_STYLENAME_enqueue`         |
+| `register_script`   | `wp_register_script`   | `wpfh/on_script_register`, `wpfh/on_SCRIPTNAME_enqueue`      |
+| `register_style`    | `wp_register_style`    | `wpfh/on_style_register`, `wpfh/on_STYLENAME_register`       |
+| `dequeue_script`    | `wp_dequeue_script`    | `wpfh/on_script_dequeue`, `wpfh/on_SCRIPTNAME_dequeue`       |
+| `dequeue_style`     | `wp_dequeue_style`     | `wpfh/on_style_dequeue`, `wpfh/on_STYLENAME_dequeue`         |
+| `deregister_script` | `wp_deregister_script` | `wpfh/on_script_deregister`, `wpfh/on_SCRIPTNAME_deregister` |
+| `deregister_style`  | `wp_deregister_style`  | `wpfh/on_style_deregister`, `wpfh/on_STYLENAME_deregister`   |
