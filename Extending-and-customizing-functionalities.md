@@ -31,4 +31,8 @@ add_action( 'plugins_loaded', function() {
 ```
 
 ## Extending classes
-As you may have imagined, you can specify different namespaces/class names to use in place of `AssetsManager`, `AssetObserver` or the `Wpfh` wrapper itself. However, keep in mind that your custom classes *must* extend the default ones, and should keep their signature and implement a `build` static method, which will be used to instantiate a singleton. of course, you can keep the default parent class one. Not extending the default classes will trigger a `Wpfh\Exceptions\InvalidConfiguration::class` exception.
+As you may have imagined, you can specify different namespaces/class names to use in place of `AssetsManager`, `AssetObserver` or the `Wpfh` wrapper itself. However, there are some rules you should respect:
+
+* Your custom classes *must* extend the default ones, and should keep their signature and implement a `build` static method, which will be used to instantiate a singleton. Of course, you can keep the default parent class one. Not extending the default classes will trigger a `Wpfh\Exceptions\InvalidConfiguration::class` exception.
+* You should not instantiate the wrapper before `plugins_loaded`. Doing so will cause a `Fatal error: Call to a member function merge_config() on array`
+* You will probably want to stay between the `after_setup_theme` and the `wp_print_scripts` hooks, which is a timelapse where you can still manipulate styles and scripts without having them printed on your pages.
