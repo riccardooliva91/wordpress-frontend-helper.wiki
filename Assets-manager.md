@@ -54,6 +54,9 @@ Here is a table which synthesizes all the possible combinations:
 | `dequeue_style`     | `wp_dequeue_style`     | `wpfh/on_style_dequeue`, `wpfh/on_STYLENAME_dequeue`         |
 | `deregister_script` | `wp_deregister_script` | `wpfh/on_script_deregister`, `wpfh/on_SCRIPTNAME_deregister` |
 | `deregister_style`  | `wp_deregister_style`  | `wpfh/on_style_deregister`, `wpfh/on_STYLENAME_deregister`   |
+***
+Remember: the `AssetsManager` class is responsible for wrapping the default WP methods and for triggering the `AssetObserver`. It is this object which registers the filter mentioned above.
+***
 
 ## Saving conditions
 If you find often repeating the same `if` condition, or instantiating the same variable across files/templates and you wish to go DRY, you can save a specific condition inside the `AssetsManager`.
@@ -115,5 +118,5 @@ add_filter( 'wpfh/on_jquery-component_enqueue', function() {
 ```
 
 ## Practical implications
-This approach allows you to slim the files you use to enqueue your scripts and styles. Given a set of common conditions and a set of callbacks which will register the dependencies of your components when the enqueue/register occurs, the repetitions in your code and the inevitable logic you are forced to type with a more "canonical" approach should be fairly reduced. You can focus more on importing the funxionality itself rather than preparing the necessary dependencies first.
-Also, with this approach you can of course manage more complicated scenarios, such as dequeue/deregister conflicting scripts/styles and so on.
+This approach allows you to slim the files you use to enqueue your scripts and styles. Given a set of common conditions and a set of callbacks which will register the dependencies of your components when the enqueue/register occurs, the repetitions in your code and the inevitable logic you are forced to type with a more "canonical" approach should be fairly reduced. You can focus more on importing the functionality itself rather than preparing the necessary dependencies first.
+Also, with this approach you can, of course, manage more complicated scenarios, such as dequeue/deregister conflicting scripts/styles and so on.
