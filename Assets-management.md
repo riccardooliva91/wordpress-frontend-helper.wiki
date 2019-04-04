@@ -1,4 +1,4 @@
-The `AssetsManager` class provides a wrapper around WordPress's built-in scripts and styles management.
+This functionality rotates around two classes: the `AssetsManager` class provides a wrapper around WordPress's built-in scripts and styles management, while the `AssetObserver` class will apply some custom handy filters for you. Let's see the details.
 
 ### Obtaining an `AssetsManager` instance
 You can obtain an instance of this object in two ways.
