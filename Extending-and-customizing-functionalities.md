@@ -1,4 +1,9 @@
-You can extend every part of this plugin and customize its settings.
+You can extend every part of this plugin and customize its settings. There is an object, `\Wpfh\WpfhConfig::class`, which is instantiated on the `plugins_loaded` WP hook. This class registers the following filters:
+
+* `wpfh/get_config`: returns the current configuration
+* `wpfh/merge_config`: allows you to override the default configuration, or to add new values
+* `wpfh/get_config_object`: returns the `\Wpfh\WpfhConfig::class` instance.
+
 
 ## Default settings
 | Setting name                 | Description                                       | Default value                |
