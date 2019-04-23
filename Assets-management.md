@@ -65,9 +65,12 @@ You can do so by using the `add_condition` method, which accepts the following a
 * `bool|callable $condition`: __(optional)__ a boolean value or a closure that will be evaluated on request, default `false`;
 * `array $condition_args`: __(optional)__ an array with the arguments to be passed to the closure, if needed.
 
+## Evaluating conditions
 You can later evaluate your condition by using the `apply_condition` method, which accepts the following parameters:
 * `string $name`: the name of a saved condition
-* `array $condition_args`: __(optional)__ an array of arguments that you may want to pass to the saved condition, if it is a Callable. If this parameter is not specified, the arguments used within the condition registration will be used.
+* `array $condition_args`: __(optional)__ an array of arguments that you may want to pass to the saved condition if it is a Callable. If this parameter is not specified, the arguments used within the condition registration will be used.
+
+Alternatively, you can use the `if` method which accepts a string (the name of a saved condition, default response: `false`), a Callable or a boolean value. This will evaluate the given condition on the fly. Please be aware that if you are passing a Callable here, you cannot specify custom arguments.
 
 Here some examples of how you may register a condition:
 
@@ -88,6 +91,12 @@ $wpfh->apply_condition( 'my_condition_two' ); // true
 
 $wpfh->add_condition( 'my_condition_two', $my_callable, [ true ] );
 $wpfh->apply_condition( 'my_condition_two', [ false ] ); // false
+
+$wpfh->if( 'my_condition_one' ); // true
+$wpfh->if( 'my_condition_two' ); // @throws \Exception missing arguments - You can't test condition_two with this method!
+$wpfh->if( function() { return true;} ); // true
+$wpfh->if( wp_script_is( 'your_script' ) ); // Return boolean
+
 ```
 
 Here is an example of how it could be used paired with the rest of this class functionalities:
@@ -95,14 +104,18 @@ Here is an example of how it could be used paired with the rest of this class fu
 ```
 // File 1.php
 $callable = function( $arg1, $arg2 ) {
-    return is_page_template( $arg1 ) || is_page_template( $arg2 )
+    return is_page_template( $arg1 ) || is_page_template( $arg2 );
+};
+$other_condition = function() {
+   return is_page_template( 'home' ) || is_page_template( 'blog );
 };
 /**
  * @var AssetsManager
  */
 $wpfh->add_condition( 'is_the_right_template', $callable, [ 'templ-home', 'templ-blog' ] );
+$wpfh->add_condition( 'is_this_or_that_template', $other_condition );
 $wpfh->enqueue_script([ 'vue-component', '/path/to/vuecomponent.js' ], $wpfh->apply_condition( 'is_the_right_template' ) );
-$wpfh->enqueue_script([ 'jquery-component', '/path/to/jquerycomponent.js' ], $wpfh->apply_condition( 'is_the_right_template', [ 'templ-home', 'templ-not-blog' ] ) );
+$wpfh->enqueue_script([ 'jquery-component', '/path/to/jquerycomponent.js' ], $wpfh->if( 'is_this_or_that_template' ) );
 
 
 // Meanwhile, somewhere else (or in the same file, you choose):
