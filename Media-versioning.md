@@ -53,7 +53,7 @@ You could also print the html tag automatically via the `write` method, which ac
 ```
 $media = apply_filters( 'wpfh/get_media_printer' , '' );
 $media->save_media( 'my_img', 'img', [ 'src' => 'http://example.com/img.png' ] );
-// output: <img src="http://example.com/img.png?v=12345" />
+$wpfh>write( 'my_img' ); // output: <img src="http://example.com/img.png?v=12345" />
 ```
 
 WORK IN PROGRESS
