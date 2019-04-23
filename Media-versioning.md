@@ -19,10 +19,41 @@ Please note that these filters, as the other I will use in this documentation an
 ***
 
 ## Printing HTM tags
+### Simple print
 The simplest possible way to print a tag is via the `write_tag` method. It accepts two parameters:
 * `string $tag`: the HTML tag name (e.g. `img`, `figure`, ...)
 * `array $meta`: (optional) The tag data. Here you can specify the image's `src`, `srcset` and so on. Eventual JS-like "data" tags (e.g. data-src) should be provided in camel case (`dataSrc`)
 ```
 $media = apply_filters( 'wpfh/get_media_printer' , '' );
 $media->write_tag( 'img', [ 'src' => 'http://example.com/img.png', 'dataCustom' => 'my_data', 'width' => '200px' ] );
-// output: <img src="http://example.com/img.png" data-custom="my_data" width="200px" />
+// output: <img src="http://example.com/img.png?v=12345" data-custom="my_data" width="200px" /> (the version is an example)
+```
+
+### Getting a `MediaTag`
+You can get a `MediaTag` via the printer's `get_tag` method. This accepts the same arguments as the `write_tag` method described above.
+This object holds the data needed to build the HTML tag. You can access and set properties as you would with a common `\stdClass`. If you echo a `MediaTag` you will have your tag printed.
+```
+$media = apply_filters( 'wpfh/get_media_printer' , '' );
+$tag = $media->get_tag( 'img', [ 'src' => 'http://example.com/img.png' ] ); // MediaTag
+$tag->class = ( true ) ? 'true_classes' : 'false_classes';
+echo $tag; // output: <img src="http://example.com/img.png?v=12345" class="true_classes" />
+```
+
+### Saving tags for later use
+You can save your tags inside the `MediaPrinter` object and store them for later use. To do so, you can use the `save_media` method which accepts the following arguments:
+* `string $name`: the name of the media, for your reference
+* `string $tag`: the HTML tag name (e.g. `img`, `figure`, ...)
+* `array $meta`: (optional) The tag data
+
+You can get the saved media as a `MediaTag` object via the `get` method, which accepts the following parameters:
+* `string $name`: the name of the media
+* `mixed $default`: The return value if the media isn't found. Default: `false`
+
+You could also print the html tag automatically via the `write` method, which accepts the `$name` parameter:
+```
+$media = apply_filters( 'wpfh/get_media_printer' , '' );
+$media->save_media( 'my_img', 'img', [ 'src' => 'http://example.com/img.png' ] );
+// output: <img src="http://example.com/img.png?v=12345" />
+```
+
+WORK IN PROGRESS
