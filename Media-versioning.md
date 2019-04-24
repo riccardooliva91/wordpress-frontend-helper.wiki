@@ -69,5 +69,5 @@ Example usage of this would be `wp wpfh-media-version on 3600`. This will enable
 
 The `wp wpfh-media-version-bust` which accepts no parameter, and will simply generate another version tag.
 
-### The `.wpfh_cb` file
+### Via `.wpfh_cb` file
 In case you don't have the WP Cli installed or if you do not have access to it, this plugin got you covered! You can place a `.wpfh_cb` file in your active theme main folder. This file should contain your desired tag. The plugin will read it and apply the tag to your media. Please note that this is a fallback solution, which implies that if you are managing the version tag via a WP Cli command, this file will not be taken into account. If you want to use this file, you can eventually disable the main system via the `wp wpfh-media-version off` command.
