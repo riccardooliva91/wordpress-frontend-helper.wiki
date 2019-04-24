@@ -56,4 +56,18 @@ $media->save_media( 'my_img', 'img', [ 'src' => 'http://example.com/img.png' ] )
 $wpfh>write( 'my_img' ); // output: <img src="http://example.com/img.png?v=12345" />
 ```
 
-WORK IN PROGRESS
+## Enable media cache busting
+As anticipated above, you can apply a version parameter to your medias `src` in order to help you bust the cache effectively. This can be enabled/disabled in two ways.
+
+### Via `WP_CLI` command
+There are two commands you can use.
+
+The `wp wpfh-media-version` command accepts two parameters:
+* `string $flag`: can be `on` or `off` to enable or disable the media versioning.
+* `int $threshold`: (optional) the applied version expiration time in seconds.
+Example usage of this would be `wp wpfh-media-version on 3600`. This will enable the media versioning and change the version tag value every hour.
+
+The `wp wpfh-media-version-bust` which accepts no parameter, and will simply generate another version tag.
+
+### The `.wpfh_cb` file
+In case you don't have the WP Cli installed or if you do not have access to it, this plugin got you covered! You can place a `.wpfh_cb` file in your active theme main folder. This file should contain your desired tag. The plugin will read it and apply the tag to your media. Please note that this is a fallback solution, which implies that if you are managing the version tag via a WP Cli command, this file will not be taken into account. If you want to use this file, you can eventually disable the main system via the `wp wpfh-media-version off` command.
