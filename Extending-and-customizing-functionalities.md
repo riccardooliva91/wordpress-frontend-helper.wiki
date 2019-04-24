@@ -12,7 +12,8 @@ The configuration is registered as an associative array.
 | `wpfh_init_hook`             | The hook in which the helper will be instantiated | `after_setup_theme`          |
 | `wpfh_helper_class`          | The namespace of the wrapper                      | `\Wpfh\Wpfh::class`          |
 | `wpfh_assets_manager_class`  | The namespace of the assets manager               | `\Wpfh\Assets\AssetsManager::class` |
-| `wpfh_assets_observer_class` | The namespace of the asset observer               | `wpfh_assets_observer_class` |
+| `wpfh_assets_observer_class` | The namespace of the asset observer               | `wpfh_assets_observer_class` | 
+| `wpfh_media_printer_class`   | The namespace of the media printer                | `wpfh_assets_observer_class` |
 
 ## Overriding configuration
 In order to override the default configuration, you must apply the filters above using the `plugins_loaded` hook. The new values must be passed in as an associative array. If, for example, you want to initialize the helper on the `wp_print_scripts` hook, you can do it so this way:
